@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scrolling & aesthetic scrollbar */
+* {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #f9a8d4, #c084fc);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #fce7f3;
+}
+
+/* --------------------------------------
+  Dark/Netflix-style globals + animations
+--------------------------------------- */
+:root {
+  --glass: rgba(255, 255, 255, 0.03);
+}
+
+/* intro animation */
+@keyframes intro-zoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.04) translateY(-6px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+.animate-intro {
+  animation: intro-zoom 1.6s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+/* glass ring on the logo circle */
+.glass-ring {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* waves inside circle (two overlapping) */
+.wave {
+  position: absolute;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  bottom: calc(-1 * var(--fill, 0%));
+  transform: translateY(calc(var(--fill, 0%) * 1%));
+  background-repeat: repeat-x;
+  background-position: 0 bottom;
+  opacity: 0.85;
+  pointer-events: none;
+  filter: blur(6px) saturate(120%);
+}
+
+.wave1 {
+  background-image: radial-gradient(
+      circle at 50% 50%,
+      rgba(60, 150, 255, 0.35) 12%,
+      rgba(60, 150, 255, 0.18) 14%,
+      rgba(0, 0, 0, 0) 15%
+    ),
+    radial-gradient(
+      circle at 30% 60%,
+      rgba(80, 170, 255, 0.22) 8%,
+      rgba(80, 170, 255, 0.08) 12%,
+      rgba(0, 0, 0, 0) 13%
+    );
+  animation: waveMove 6s linear infinite;
+  transform-origin: center bottom;
+  mix-blend-mode: screen;
+}
+.wave2 {
+  background-image: radial-gradient(
+      circle at 40% 40%,
+      rgba(30, 120, 230, 0.28) 10%,
+      rgba(30, 120, 230, 0.12) 12%,
+      rgba(0, 0, 0, 0) 14%
+    ),
+    radial-gradient(
+      circle at 70% 70%,
+      rgba(70, 190, 255, 0.18) 8%,
+      rgba(70, 190, 255, 0.06) 12%,
+      rgba(0, 0, 0, 0) 14%
+    );
+  animation: waveMove 8s linear infinite reverse;
+  opacity: 0.9;
+  mix-blend-mode: screen;
+}
+@keyframes waveMove {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+.wave,
+.wave1,
+.wave2 {
+  transition: bottom 600ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    transform 600ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* small utility glass */
+.backdrop-blur-sm {
+  backdrop-filter: blur(6px);
+}
+
+/* fallback background colors */
+.bg-[#0b0710] {
+  background-color: #0b0710;
+}
+.bg-[#0f0710] {
+  background-color: #0f0710;
+}
+.wave1-path,
+.wave2-path {
+  transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.wave1-path {
+  opacity: 0.85;
+  mix-blend-mode: screen;
+}
+.wave2-path {
+  opacity: 0.7;
+  mix-blend-mode: lighten;
+}
+svg {
+  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.2));
+}
